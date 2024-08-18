@@ -131,5 +131,6 @@ Set up AWS IAM for auditing department :
 
 * double check to ensure that all departments use KMS to encrypt sensitive data and that they regularly review and rotate keys in order to maintain high standard of security
 * Make use of secrets manager across departments to manage and rotate secrets securely
+
 *configure secret access permissions based on department needs (least privilege principle)
 * double check that all S3 buckets are using server-side encryption
