@@ -14,5 +14,38 @@
 
 **6. Internal Auditing**: Conducts internal reviews and audits to assess the effectiveness of controls and identify areas for improvement.  AWS KMS provides detailed logs and access controls which can help internal auditors verify that data encryption practices are in place and properly managed.  
 
+**This organization would make use of the following resources that pertain to key management:**
+
+**AWS Key Management Service (KMS):** Centralized service for creating, managing, and controlling cryptographic keys used for data encryption. Essential for secure data storage and transactions across departments.
+
+**AWS CloudHSM:** A hardware security module (HSM) service that provides secure key storage and management, offering enhanced security for cryptographic operations.
+
+**AWS Secrets Manager:** Manages and retrieves database credentials, API keys, and other secrets needed by applications and services. Useful for securely storing sensitive information and integrating it into applications.
+
+**AWS Identity and Access Management (IAM):** Controls user access to AWS resources, including key management services. Essential for defining permissions and managing access to encryption keys.
+
+**AWS CloudTrail:** Provides detailed logs of API calls and changes made to AWS resources. Useful for auditing and monitoring access to key management operations.
+
+**AWS Config:** Tracks changes to AWS resources and their configurations, including key management settings. Helps ensure compliance and governance by auditing key usage and configurations.
+
+**Amazon S3 (with Server-Side Encryption):** Storage service with options for server-side encryption using AWS KMS or S3-managed keys, useful for storing encrypted customer and financial data.
+
+**Amazon RDS (with Encryption at Rest):** Relational database service that supports encryption at rest using AWS KMS, securing data in databases used for customer service, lending, and credit operations.
+
+**AWS Lambda (with Encryption):** Serverless computing service where functions can securely handle encrypted data and manage encryption keys using AWS KMS.
+
+**AWS Shield:** Provides protection against Distributed Denial of Service (DDoS) attacks. While not directly related to key management, it ensures the availability of key management services by protecting against attacks.
+
+**System diagram:**
+<img width="788" alt="Screenshot 2024-08-18 at 3 14 27 PM" src="https://github.com/user-attachments/assets/e65961e2-b476-43cf-a7a5-319bd68a9d06">
+
+**Link to system diagram:**
+https://app.diagrams.net/#G10dqmNP1ICqDBBq7rLxLZC7bClJBiPiNq#%7B%22pageId%22%3A%22cVaMVKrlNGXcCnlQiLys%22%7D
+
+
+
+
+
+
 
 
