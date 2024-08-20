@@ -134,12 +134,13 @@ _***configure secret access permissions based on department needs (least privile
 
 _**double check that all S3 buckets are using server-side encryption**_
 
+**Cloud Solution Deployment:**
 
-In starting deployment of the model, I created an individual key for each department in the bank, as well as a generic bank key in AWS KMS:
+**In starting deployment of the model, I created an individual key for each department in the bank, as well as a generic bank key in AWS KMS:**
 <img width="1431" alt="Screenshot 2024-08-20 at 4 28 34 PM" src="https://github.com/user-attachments/assets/ab487a21-cc11-4335-a295-d1b4d468fa22">
 Note that some keys are symmetric and some are asymmetric keys. It was determined that certain departments might benefit from the differing types of key and that it might be best to use a mix of symmetric and asymmetric keys in this case. 
 
- 
+**Next: Creating S3 Buckets for each department**
 
 
 
