@@ -147,6 +147,10 @@ IT and systems department:
 Internal auditing department:
 <img width="849" alt="Screenshot 2024-08-20 at 4 53 23 PM" src="https://github.com/user-attachments/assets/8411364e-0375-4cb5-9a59-ef4a178591bc">
 
+Next: set up AWS config 
+<img width="1013" alt="Screenshot 2024-08-20 at 6 19 45 PM" src="https://github.com/user-attachments/assets/4254a07b-ec89-4cf1-86f6-a172c4be83c8">
+shown above is the AWS config dashboard after having set up the service.  
+
 Note: AWS did not allow me to create IAM roles or groups- it appears that our version of learner lab does not allow this
 
 However, I would define the following permissions for each department:
