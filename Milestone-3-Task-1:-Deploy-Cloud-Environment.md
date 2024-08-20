@@ -2,21 +2,6 @@ _**Deployment Plan Overview: This plan covers setting up and configuring the res
 
 _**1. initial setups:**_
 
-_**Set up AWS Key Management Service (KMS):**_
-
-_**Sign in to AWS management console**_
-_**Navigate to KMS**_
-_**Create key and choose key type - Symmetric or Asymmetric. Both have advantages and disadvantages that the bank would need to weigh before choosing which one...**_
-_**note: alternately the bank could use symmetric for some stuff and asymmetric for other stuff**_
-_**Enter key details and set up key administration and usage permissions**_
-_**Set up Amazon S3 with Server-Side Encryption:**_
-
-_**Navigate to S3 on the AWS management console**_
-_**Create new storage buckets for all bank information - Could do one large bucket with several folders or could separate by department depending on size of bank and amount of data needed to be stored**_
-_**name bucket(s) so that organization is clear**_
-_**select region (maybe a good idea to do US for this one?)**_
-_**configure settings to block public access to all buckets**_
-_**in default encryption section, enable and choose AWS-KMS for all buckets *Select the KMS key and click create bucket(s)**_
 _**Set up CloudTrail:**_
 
 _**navigate to CloudTrail console on AWS and create trail**_
@@ -86,9 +71,8 @@ _**Set up AWS IAM for compliance and risk management:**_
 _**on AWS navigate to IAM and create role**_
 _**configure type of trusted entity, continue to permissions**_
 _**attach policies to define and enforce policies for compliance and risk management**_
-_**5. IT and Systems:**_
 
-_**Set up KMS for IT infrastructure (make new keys as done previously in other steps/departments**_
+_**5. IT and Systems:**_
 _**Set up AWS Lambda (with encryption)**_
 
 _**navigate to Lambda in the AWS management console**_
@@ -136,11 +120,53 @@ _**double check that all S3 buckets are using server-side encryption**_
 
 **Cloud Solution Deployment:**
 
-**In starting deployment of the model, I created an individual key for each department in the bank, as well as a generic bank key in AWS KMS:**
+**1. In starting deployment of the model, I created an individual key for each department in the bank, as well as a generic bank key in AWS KMS:**
 <img width="1431" alt="Screenshot 2024-08-20 at 4 28 34 PM" src="https://github.com/user-attachments/assets/ab487a21-cc11-4335-a295-d1b4d468fa22">
-Note that some keys are symmetric and some are asymmetric keys. It was determined that certain departments might benefit from the differing types of key and that it might be best to use a mix of symmetric and asymmetric keys in this case. 
 
-**Next: Creating S3 Buckets for each department**
+
+**2. Creating S3 Buckets for each department**
+I first created a generic bucket for the entire bank: anything that needs to be accessible by all departments, and set it up with server-side encryption using the general bank key (non-department specific)
+<img width="847" alt="Screenshot 2024-08-20 at 4 47 04 PM" src="https://github.com/user-attachments/assets/c8912073-a8b8-4a6d-88e8-6797a90362fa">
+Bucket notes: the bucket has versioning enabled in order to store backups should something get deleted.  All of the buckets created for this have public access blocked.  
+
+**Creating buckets in similar manner for the other departments (using the corresponding keys):**
+customer service department:
+<img width="841" alt="Screenshot 2024-08-20 at 4 50 32 PM" src="https://github.com/user-attachments/assets/0c56c197-47df-4b37-b7b8-c442c9b078f2">
+Lending and credit department:
+<img width="820" alt="Screenshot 2024-08-20 at 5 01 05 PM" src="https://github.com/user-attachments/assets/424e3c5d-826d-45c0-8cd5-068566c8aa32">
+
+Finance and accounting department:
+<img width="845" alt="Screenshot 2024-08-20 at 5 02 10 PM" src="https://github.com/user-attachments/assets/294b9c42-d6be-4a49-a5d2-c64fe541749e">
+
+Compliance and risk management department:
+<img width="825" alt="Screenshot 2024-08-20 at 5 02 48 PM" src="https://github.com/user-attachments/assets/dc769bb9-52e9-43c2-b4e9-21d8e17725d4">
+
+IT and systems department: 
+<img width="834" alt="Screenshot 2024-08-20 at 4 57 08 PM" src="https://github.com/user-attachments/assets/3e704dcf-3bcb-41bc-b0fc-bbe03f904583">
+
+Internal auditing department:
+<img width="849" alt="Screenshot 2024-08-20 at 4 53 23 PM" src="https://github.com/user-attachments/assets/8411364e-0375-4cb5-9a59-ef4a178591bc">
+
+Note: AWS did not allow me to create IAM roles or groups- it appears that our version of learner lab does not allow this
+
+However, I would define the following permissions for each department:
+
+Compliance and risk management:
+Internal auditing: 
+-access and ability to edit settings for audit department cloud-Trail
+-ability to read and edit the auditing department bucket
+-read-only for custom service cloudTrail 
+-read-only for risk management cloutTrail 
+
+
+Customer Service:
+-admin access to specific database of customer information and customer transaction histories, etc.
+-full access to customer service bucket 
+-access to read the customer service cloudTrail which would specifically track and log API activity related to customer service applications to detect unauthorized activity
+such as changes or access
+
+
+
 
 
 
