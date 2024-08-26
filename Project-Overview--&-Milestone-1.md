@@ -1,4 +1,4 @@
-My  cloud security project topic is securing data stored in the cloud using key management services.  
+My  cloud security project topic is securing data stored in the cloud using encryption, key management services, and auditing.  
 
 Amazon Web Services has several applicable services, the main one being AWS Key Management Service (KMS).  KMS is well-documented and has a straightforward API.  You can quickly learn how to manage encryption keys and apply them to various other AWS services like S3, EBS, and RDS. 
 
