@@ -10,3 +10,8 @@
 **Next, the list of resources used by this banking organization has changed slightly in alignment with a list of those resources more compatible with AWS learner lab:**
 
 The project will continue to use AWS Key Management Service, S3 Buckets, and Amazon CloudTrail, but will now also make use of AWS audit manager, AWS artifact, and Amazon Macie.  
+
+**Updated system model:**
+<img width="616" alt="Screenshot 2024-08-26 at 2 26 22 PM" src="https://github.com/user-attachments/assets/7acb188c-18c2-496b-9108-c602513cfae0">
+
+
