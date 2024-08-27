@@ -1,4 +1,4 @@
-###  **In order to scale the project to be more fitting for a solo project, I have made a few changes to system design moving from milestone 2 to milestone 3, which are detailed below:**
+###  **In order to scale the project to be more fitting for a solo project, I have made a few changes to system design moving from milestone 2 to milestone 3, which are detailed below.**
 
 **First, the banking organization's departments have been consolidated to the following:**
 
