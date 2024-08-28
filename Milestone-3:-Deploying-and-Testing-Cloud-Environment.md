@@ -1,4 +1,5 @@
-**System Deployment:** The deployment of this system follows the plan and system model covered in milestone 2.  Please note that the system model and deployment plan has been updated from milestone 2 and the new model and deployment plan can be read and observed [here](https://github.com/e-luria/Elena-COSC55-Final-/wiki/Project-scaling:-Milestone-2-Re%E2%80%90write)
+## **System Deployment:** 
+The deployment of this system follows the plan and system model covered in milestone 2.  Please note that the system model and deployment plan has been updated from milestone 2 and the new model and deployment plan can be read and observed [here](https://github.com/e-luria/Elena-COSC55-Final-/wiki/Project-scaling:-Milestone-2-Re%E2%80%90write)
 
 **Setting up amazon KMS- creating department keys:**
 
