@@ -79,7 +79,27 @@ SOC 1 is by default accepted throughout AWS, and the report from AWS can be down
 
 <img width="429" alt="Screenshot 2024-08-28 at 7 16 03 PM" src="https://github.com/user-attachments/assets/a5c56f50-4e82-42e4-91c6-2173147f1dab">
 
-
 **Setting up Amazon Macie:**
 
+Amazon Macie is unfortunately not allowed on AWS Learner Lab, and thus I could not actually deploy and test this part of the system.  
+
+Macie is a data security and privacy service that uses machine learning and pattern matching to identify sensitive data stored in AWS resources (e.g. S3 buckets).  This allows AWS users to know where sensitive data is in order to protect it better (as well as make sure data is stored where it is supposed to be).  
+
+Amazon Macie, when enabled, created a service linked role for the account, meaning that it automatically is able to parse through S3 bucket data, evaluate S3 bucket security and access controls, and find and report sensitive data in the buckets.  In the case of this cloud system, Macie would do just that: make sure that data stored in the banking system's S3 buckets is properly protected and stored. 
+
 **Setting up AWS Audit Manager:**
+
+Audit manager is another system that is off-limits for AWS Learner Labs, so once again there is no way for me to deploy this part of the banking system. 
+
+AWS Audit Manager is a system that maps your AWS usage and controls with prebuilt (or custom) frameworks.  Audit Manager automatically collects evidence and generates read-only audits (which ensures that they maintain their integrity).
+
+In the case of this banking system, there are 2 frameworks I would select in AWS Audit Manager:
+
+1. PCI-DSS (Payment Cart Industry Data Security Standard): This framework is built specifically for systems that handle payment card information, making it critical for this banking system.  It focuses on securing cardholder data and includes requirements around encryption, access controls, and regular audits.  
+
+2. AWS Foundational Security Best Practices: This is a more general management framework that focuses on overall security posture and provides a set of recommended best practices for securing AWS environments.  While it isn't banking specific, it would be helpful for various aspects of the bank system, such as data protection, network security, and access management.  
+
+3.  ISO 27001: This is a framework that focuses on information security management systems, which helps with managing and protecting sensitive information.
+
+The combination of these three types of audit framework would form an extremely solid basis for the auditing needs of this banking system.  
+
