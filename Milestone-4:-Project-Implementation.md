@@ -108,6 +108,35 @@ By creating roles, individual employees would then become users assigned a role 
 
 ## **Step 2: Creating KMS Keys for each department**
 
+The next item of business in implementing my security solution is to create an AWS KMS key for each department as well as one that is a general bank key (for encrypting anything is needed across all departments/bank-wide).
+
+Creating the general interdepartmental bank key:
+
+![image](https://github.com/user-attachments/assets/de1ab22d-3a08-4399-bcaa-53c506d11c8d)
+
+Creating the Customer Service key:
+
+![image](https://github.com/user-attachments/assets/cb769d63-a527-480b-a053-be9ad3e0a763)
+
+Creating the Compliance and Auditing key:
+
+![image](https://github.com/user-attachments/assets/fe028403-9665-4120-91d2-6e2c2f2160a3)
+
+Creating the IT department key:
+
+![image](https://github.com/user-attachments/assets/b4ee98a6-49ec-4b9e-969f-10b02047bdda)
+
+Creating the Lending, Finance, and Accounting key:
+
+![image](https://github.com/user-attachments/assets/f1456617-bb1d-4861-9f5f-a50edb3e46e1)
+
+
+All of these keys were created as symmetric keys, which means that data is both encrypted and decrypted using a single key.  
+
+If IAM was enabled on AWS Learner Lab, I would set key policies such that only the IAM role that pertained to the department of the key would be able to access it (e.g. only the IT employee role would have permission to access the IT key).  For the general bank-wide key, all roles would be allowed access.
+
+By allowing IAM roles to only access their own department's key, this system would enforce the principle of least-privilege when it comes to information handling.  
+
 ## **Step 3: Creating S3 Buckets for each department**
 
 ## **Step 4: Setting up and configuring CloudTrails**
