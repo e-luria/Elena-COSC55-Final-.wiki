@@ -94,7 +94,7 @@ Audit manager is another system that is off-limits for AWS Learner Labs, so once
 
 AWS Audit Manager is a system that maps your AWS usage and controls with prebuilt (or custom) frameworks.  Audit Manager automatically collects evidence and generates read-only audits (which ensures that they maintain their integrity).
 
-In the case of this banking system, there are 2 frameworks I would select in AWS Audit Manager:
+In the case of this banking system, there are 3 frameworks I would select in AWS Audit Manager:
 
 1. PCI-DSS (Payment Cart Industry Data Security Standard): This framework is built specifically for systems that handle payment card information, making it critical for this banking system.  It focuses on securing cardholder data and includes requirements around encryption, access controls, and regular audits.  
 
