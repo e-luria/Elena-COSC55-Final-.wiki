@@ -1,1 +1,0 @@
--how it was implemented, how it works, include screenshots to demonstrate success
