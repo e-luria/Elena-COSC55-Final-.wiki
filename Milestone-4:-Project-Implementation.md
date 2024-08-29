@@ -4,7 +4,9 @@
 
 The first step in implementing this system is to create IAM roles for each department in the bank.  Unfortunately, IAM is a blocked service in AWS Learner Lab, which has limited my ability to fully deploy this system. 
 
-I would create four roles, one for each department: Customer Service Employee, IT Department Employee, Internal Auditing and Compliance Department employee, and Lending, Finance, and Accounting Department Employee.  
+AWS Identity and Access Management (IAM) is a service that allows you to create and manage users, groups, and roles, and define permissions to control who can access specific resources and what actions they can perform. 
+
+In implementing this project, I would create four roles, one for each department: Customer Service Employee, IT Department Employee, Internal Auditing and Compliance Department employee, and Lending, Finance, and Accounting Department Employee.  
 
 Below are the following permissions that I would give each employee role and what those permissions would allow:
 
@@ -102,21 +104,19 @@ iam:GetPolicyVersion - Get IAM policy versions to review changes.
 Best Practices
 
 
+By creating roles, individual employees would then become users assigned a role and the role's permissions would automatically govern their actions (as specified above) in the AWS cloud environment.  
 
+## **Step 2: Creating KMS Keys for each department**
 
+## **Step 3: Creating S3 Buckets for each department**
 
+## **Step 4: Setting up and configuring CloudTrails**
 
-**Step 2: Creating KMS Keys for each department**
+## **Step 5: Setting up AWS artifact**
 
-**Step 3: Creating S3 Buckets for each department**
+## **Step 6: Setting up Amazon Macie**
 
-**Step 4: Setting up and configuring CloudTrails**
-
-**Step 5: Setting up AWS artifact**
-
-**Step 6: Setting up Amazon Macie**
-
-**Step 7: Setting up AWS Audit Manager**
+## **Step 7: Setting up AWS Audit Manager**
 
 
 
