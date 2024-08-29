@@ -9,12 +9,13 @@
 * Amazon Macie
 * AWS Audit Manager
 
-**Testing AWS KMS:**  
+**Testing AWS KMS and S3 Buckets:**  
 
-**Testing S3 Buckets:**
-Note: all of the S3 buckets have the same permissions settings in my test deployment, just with different keys.  If I had full AWS access, I would create an IAM identity for each department such that those in each department could access their own S3 bucket with full access as well as the general bank-wide S3 bucket, and make access to other buckets dependent on which department it is.  (e.g. auditing department and IT departments may have read-only access to certain other buckets as well).  These IAM identities would warrant testing to make sure that proper users can and cannot access certain buckets.  
+If AWS Learner Lab allowed for us to use IAM, I would first make sure that users in each department of the bank only have access to their own department AWS KMS key as well as the general bank one, and would thus double check key permissions in testing.  (Live laugh love learner lab)
 
-Because each of the buckets and keys has the same permissions for this test deployment (in lieu of having IAM to change permissions and make this more department specific, etc.), I have opted to test only one bucket (since if one works, they all should work given that they have the exact same settings other than having different keys). 
+All of the S3 buckets have the same permissions settings in my test deployment, just with different keys.  If I had full AWS access, I would create an IAM identity for each department such that those in each department could access their own S3 bucket with full access as well as the general bank-wide S3 bucket, and make access to other buckets dependent on which department it is.  (e.g. auditing department and IT departments may have read-only access to certain other buckets as well).  These IAM identities would warrant testing to make sure that proper users can and cannot access certain buckets.  
+
+Because each of the buckets and keys has the same permissions for this test deployment (in lieu of having IAM to change permissions and make this more department specific, etc.), I have opted to test only one bucket and the key associated with it (since if one works, they all should work given that they have the exact same settings other than having different keys). 
 
 Testing the general bank bucket:
 
@@ -25,7 +26,7 @@ proof of the bucket existing in a basic sense:
 double-checking that Server-side encryption is enabled and that the proper key is being used:
 <img width="456" alt="Screenshot 2024-08-29 at 10 16 09 AM" src="https://github.com/user-attachments/assets/f939c622-4fc4-4ea9-88b5-d7170e109329">
 
-after clicking on the long key name, I can see that this is, in fact, the correct key (general bank key):
+after clicking on the long key name, I can see that this is, in fact, the correct KMS key (general bank key) :
 <img width="501" alt="Screenshot 2024-08-29 at 10 16 57 AM" src="https://github.com/user-attachments/assets/14a21fc6-2223-43d2-bc58-4eabc416d1c6">
 
 Making sure public access is blocked in permissions:
@@ -40,7 +41,7 @@ For this I opted to upload this image:
 proof of file upload into the bucket:
 <img width="713" alt="Screenshot 2024-08-29 at 10 19 54 AM" src="https://github.com/user-attachments/assets/2ffc5d0b-1c90-4d3a-be2e-d74ad1a8690e">
 
-After clicking on the object and toggling to "properties", I was able to validate that the object was encrypted using the general bank key as prescribed:
+After clicking on the object and toggling to "properties", I was able to validate that the object was encrypted using the general bank key as prescribed, which shows not only that the key works, but also that the bucket encryption settings are functioning properly:
 
 <img width="685" alt="Screenshot 2024-08-29 at 10 20 51 AM" src="https://github.com/user-attachments/assets/db8a5ec8-d309-4642-84a2-cb40859fc49d">
 
@@ -50,13 +51,19 @@ Below is the downloaded file, retrieved from the bucket.
 <img width="704" alt="Screenshot 2024-08-29 at 10 24 43 AM" src="https://github.com/user-attachments/assets/8ade1b51-bade-4be8-9bf4-18b216817c84">
 
 
-For the reasons listed above, instead of running these tests on every bucket, I have opted to just double check that each bucket is encrypted using the correct key:
-
-
-
-
+For the reasons listed above at the top of this section, instead of running these tests on every bucket and every key, I have opted to just do this on one bucket/key pair.  This also makes it such that readers need not watch me upload and download an image of pikachu five more times in pretty-much identical buckets (you're welcome).
 
 **Testing CloudTrails:**
+
+Making sure that the trails are running and logging events:
+
+Below is a picture of the CloudTrails Dashboard, which shows that the CloudTrails I deployed are logging. 
+<img width="560" alt="Screenshot 2024-08-29 at 10 45 43 AM" src="https://github.com/user-attachments/assets/722e3b69-743c-4776-85a4-dc5af22ef657">
+
+If we had access to IAM, I would change permissions for the cloud trails by department and toggle the controls such that each CloudTrail monitors different, department-specific, management and data events and make it such that only certain IAM identities have access to the trail log information.  In this case, I am unable to do this, but am at the very least able to make sure that these trails are logging events. 
+
+Below is showing that the trails are running properly and logging events:
+<img width="597" alt="Screenshot 2024-08-29 at 10 48 57 AM" src="https://github.com/user-attachments/assets/3fa89a59-c90f-4980-8537-86eef6379634">
 
 **Testing Artifact:**
 
