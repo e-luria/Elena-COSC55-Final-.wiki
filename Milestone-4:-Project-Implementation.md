@@ -8,7 +8,7 @@ I would create four roles, one for each department: Customer Service Employee, I
 
 Below are the following permissions that I would give each employee role and what those permissions would allow:
 
-**IT Department Role:**
+**IT Department Role Permissions:**
 
 s3:ListBucket - List objects in the IT department’s bucket.
 
@@ -39,6 +39,72 @@ iam:ListRoles - View IAM roles.
 iam:AttachRolePolicy - Attach policies to roles.
 
 iam:PutRolePolicy - Add inline policies to roles.
+
+**Customer Service Role Permissions:**
+
+s3:ListBucket - List objects in the Customer Service bucket.
+
+s3:GetObject - Retrieve customer-related data from the Customer Service bucket.
+
+s3:PutObject - Upload customer-related data to the Customer Service bucket.
+
+s3:DeleteObject - Delete customer-related data (if needed).
+
+kms:ListAliases - List KMS key aliases.
+
+kms:Encrypt - Encrypt data using the Customer Service department’s KMS key.
+
+kms:Decrypt - Decrypt data using the Customer Service department’s KMS key.
+
+kms:GenerateDataKey* - Generate data keys using the Customer Service department’s KMS key.
+
+cloudtrail:LookupEvents - View CloudTrail logs related to customer service activities (optional, for troubleshooting).
+
+**Lending/Finance/Accounting Department Permissions:**
+
+s3:ListBucket - List objects in the Lending/Finance/Accounting bucket.
+
+s3:GetObject - Retrieve financial data from the Lending/Finance/Accounting bucket.
+
+s3:PutObject - Upload financial data to the Lending/Finance/Accounting bucket.
+
+s3:DeleteObject - Delete financial data (if needed).
+
+kms:ListAliases - List KMS key aliases.
+
+kms:Encrypt - Encrypt data using the Lending/Finance/Accounting department’s KMS key.
+
+kms:Decrypt - Decrypt data using the Lending/Finance/Accounting department’s KMS key.
+
+kms:GenerateDataKey* - Generate data keys using the Lending/Finance/Accounting department’s KMS key.
+
+cloudtrail:LookupEvents - View CloudTrail logs related to financial and accounting activities (optional, for troubleshooting).
+
+**Internal Auditing and Compliance Role Permissions:**
+
+s3:ListBucket - List objects in all departmental buckets (if necessary for auditing).
+
+s3:GetObject - Retrieve data from all departmental buckets for auditing purposes.
+
+kms:ListAliases - List KMS key aliases (for auditing purposes).
+
+kms:Decrypt - Decrypt data using any KMS key (for auditing purposes).
+
+cloudtrail:LookupEvents - Access and review CloudTrail logs for all departments.
+
+cloudtrail:GetEventSelectors - View event selectors for trails.
+
+cloudtrail:DescribeTrails - Describe CloudTrail trails.
+
+iam:GetPolicy - Get IAM policies to review permissions.
+
+iam:GetPolicyVersion - Get IAM policy versions to review changes.
+Best Practices
+
+
+
+
+
 
 **Step 2: Creating KMS Keys for each department**
 
