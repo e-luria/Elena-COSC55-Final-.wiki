@@ -25,6 +25,11 @@ This security solution was designed for a banking organization made up of roughl
 This solution makes use of several AWS services, including AWS Identity and Access Management (IAM), AWS Key Management Service (KMS), AWS Audit Manager, Amazon CloudTrail, Amazon S3, Amazon Macie, and AWS Artifact.  
 
 Resources are set up roughly as shown in the model below: 
+<img width="616" alt="Screenshot 2024-08-26 at 2 26 22 PM" src="https://github.com/user-attachments/assets/7acb188c-18c2-496b-9108-c602513cfae0">
+
+Please note that AWS IAM is not shown in this model but the role of IAM will be properly explained (and thus this is a non-issue).
+
+
 
 
 
