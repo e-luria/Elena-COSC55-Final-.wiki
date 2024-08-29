@@ -106,4 +106,8 @@ The combination of these three types of audit framework would form an extremely 
 
 ## System Testing:
 
+-show that s3 buckets are accessible by the keys of their departments
+-buckets- upload test file
+-trails- get them to work or generate some form of something- change a configuration here
+-artifact: maybe click around?? 
 
