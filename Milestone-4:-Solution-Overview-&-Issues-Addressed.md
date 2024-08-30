@@ -37,3 +37,22 @@ This solution makes use of Amazon Macie, which is a machine-learning system that
 
 In order to help further with auditing, in addition to CloudTrails, the banking organization uses Audit manager, which automatically parses through organization S3 buckets to collect evidence and produce reports on whether or not data is being stored and handled properly.  This is key for the internal auditing and compliance department of the bank as well as the organization as a whole.  In order to further aid in compliance with regulatory standards for data handling, this solution makes use of AWS Artifact, which facilitates access to documentations that detail AWS's compliance with certain standards and regulations such that the banking organization can have documentation to prove that it complies with certain standards that are enforced by AWS internal practices (which are maintained on their end).  
 
+**Use cases/scenarios:**
+
+1. A banking organization needs to ensure that financial and personal data is securely stored and transmitted 
+* This system would accomplish this by encrypting data at rest using AWS KMS and S3 SSE, which protects against unauthorized access and data breaches.
+
+2. A bank needs to manage access to data and resources based on user roles and departmental needs
+* In this case, the bank's usage of IAM roles and policies to restrict access to S3 buckets, KMS keys, and other resources would ensure that only authorized personnel can access or modify sensitive information.
+
+3. A bank needs to make sure that the systems meet regulatory requirements and thus must maintain comprehensive records for audits 
+* By using AWS CloudTrail to log and monitor API activities, implementing AWS Artifact to access compliance reports and agreements, configuring Amazon Macie for data classification and protection, and using AWS Audit Manager to continuously assess compliance, this solution thoroughly addresses this need.  
+
+4. A bank needs to detect and respond to potential security incidents or data breaches
+* By configuring CloudTrail and Macie to monitor for unusual activity or sensitive data exposure and send alerts if detected, the bank can address detected issues promptly
+
+5. A bank must monitor system performance, usage, and compliance status
+* 
+
+
+
