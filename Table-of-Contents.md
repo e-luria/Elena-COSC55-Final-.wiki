@@ -18,3 +18,7 @@
 [Milestone 4: Reflection/Troubleshooting](https://github.com/e-luria/Elena-COSC55-Final-/wiki/Milestone-4:-Reflection-Troubleshooting)
 
 [References](https://github.com/e-luria/Elena-COSC55-Final-/wiki/References)
+
+Note: there is no additional "Project Summary" page because I feared information was going to be redundant. 
+
+For important use cases/scenarios and a project overview, please see "Milestone 4: Solution Overview & Issues Addressed".  For a more detailed look at features and functionality, please see "Milestone 4: Project Implementation".
