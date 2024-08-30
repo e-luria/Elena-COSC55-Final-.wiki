@@ -1,16 +1,16 @@
-**This project's security solution addresses several key security concerns that would important for a banking organization:**
- 
-**1. Data Encryption:** By using S3 bucket encryption with KMS keys, my security solution ensures that data at rest is protected from unauthorized access and tampering.
+**This project's security solution addresses several key security concerns that would important for any banking organization:**
 
-**2. Access Control:** By implementing IAM policies and bucket policies as well as controlling who has what KMS key, my solution restricts access to sensitive data based on user roles, minimizing the risk of unauthorized access to bank data.
+**1. Ensuring Data Security:** By using S3 bucket encryption with KMS keys, my security solution ensures that data at rest is protected from unauthorized access and tampering.
 
-**3. Logging and Monitoring:** By using AWS CloudTrail for tracking and auditing AWS activity, my solution aids in detecting and responding to suspicious behavior within the bank's systems.
+**2. Configuring and Enforcing Access Control:** By implementing IAM policies and bucket policies as well as controlling who has what KMS key, my solution restricts access to sensitive data based on user roles, minimizing the risk of unauthorized access to bank data.
 
-**4. Compliance:** By using AWS Artifact, my solution ensures that the banking organization has the necessary agreements and documentation to comply with regulations, which is crucial for industries (like banking) with strict data protection requirements.
+**3. Logging and Monitoring Suspicious and Noncompliant Behavior:** By using AWS CloudTrail for tracking and auditing AWS activity, my solution aids in detecting and responding to suspicious behavior within the bank's systems.
 
-**5. Sensitive Data Discovery:** Amazon Macie, although not available in AWS Learner Lab, in a full deployment of this system would help identify and protect sensitive data within the banking organization, addressing data exposure and handling risks.
+**4. Complying with Rules, Regulations, and Industry Standards:** By using AWS Artifact, my solution ensures that the banking organization has the necessary agreements and documentation to comply with regulations, which is crucial for industries (like banking) with strict data protection requirements.
 
-**6. Assessment and Compliance:** AWS Audit Manager helps in continuous compliance monitoring and evidence collection, ensuring that the banking organization's security controls are effective and up to date.  
+**5. Managing Sensitive Data:** Amazon Macie, although not available in AWS Learner Lab, in a full deployment of this system would help identify and protect sensitive data within the banking organization, addressing data exposure and handling risks.
+
+**6. Maintaining Security Assessment and Compliance:** AWS Audit Manager helps in continuous compliance monitoring and evidence collection, ensuring that the banking organization's security controls are effective and up to date.  
 
 Overall, this cloud security setup is designed to protect data integrity, ensure regulatory compliance, and monitor for potential security threats. 
 
