@@ -52,7 +52,7 @@ In order to help further with auditing, in addition to CloudTrails, the banking 
 * By configuring CloudTrail and Macie to monitor for unusual activity or sensitive data exposure and send alerts if detected, the bank can address detected issues promptly
 
 5. A bank must monitor system performance, usage, and compliance status
-* 
+* This solution allows the bank to easily do this using CloudTrail logs, Audit Manager reports, and Macie findings to regularly and easily assess security and compliance.  
 
 
 
