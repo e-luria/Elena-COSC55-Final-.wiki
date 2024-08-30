@@ -254,14 +254,26 @@ Below shows that AWS Business Associate Addendum agreement is active (agreed to 
 
 ![image](https://github.com/user-attachments/assets/d25eab5f-4ab0-4457-bcc9-d6284b5c5591)
 
-
-
-
-
 ## **Step 6: Setting up Amazon Macie**
+
+Amazon Macie is a security service that uses machine learning to automatically discover, classify, and protect sensitive data stored in AWS.  It identifies and alerts you to sensitive information such as personally identifiable information (PII) and financial data, helping to ensure compliance with data protection regulations.  Macie provides insights into data access patterns as well as potential security risks, enabling better safeguarding of data against unauthorized access or misuse. 
+
+Macie is not allowed through AWS Learner Lab, so I can only talk about implementation of it in theoretical terms.
+
+In this banking organization, Macie would be set up such that it would monitor all S3 buckets in the banking system, with the data classification settings set to detect PII and financial data.  This can be scheduled to run at regular intervals or on demand, and in the case of this system, I would set it to run roughly roughly once per day (or more depending on the volume of data in the bank S3 buckets.  More data, more monitoring) in order to make sure that information is being handled and stored correctly.  I would configure alerts to automatically alert managerial users in the case of data being found improperly handled or of a security risk being identified.  
 
 ## **Step 7: Setting up AWS Audit Manager**
 
+Similar to Amazon Macie, AWS Audit Manager is not enabled under AWS Learner Lab.  
 
+AWS Audit Manager is a service designed to automate and streamline the process of auditing and compliance management within AWS cloud environments.  It helps organizations continuously assess their AWS resources against compliance frameworks and standards.  Audit Manager collects and organizes evidence automatically, tracking compliance status and automatically generating detailed reports, easing the audit process and making compliance easier. 
 
--how it was implemented, how it works, include screenshots to demonstrate success
+Audit Manager allows you to select prebuilt compliance and regulatory frameworks, which in this case comes in handy.  For this cloud solution, there are three frameworks that would be selected in AWS Audit Manager:
+
+1. PCI-DSS (Payment Cart Industry Data Security Standard): This framework is built specifically for systems that handle payment card information, making it critical for this banking system. It focuses on securing cardholder data and includes requirements around encryption, access controls, and regular audits.
+
+2. AWS Foundational Security Best Practices: This is a more general management framework that focuses on overall security posture and provides a set of recommended best practices for securing AWS environments. While it isn't banking specific, it would be helpful for various aspects of the bank system, such as data protection, network security, and access management.
+
+3. ISO 27001: This is a framework that focuses on information security management systems, which helps with managing and protecting sensitive information.
+ 
+The combination of these three types of audit framework form an extremely solid basis for the auditing needs of this banking system. 
