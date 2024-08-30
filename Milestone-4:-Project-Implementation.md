@@ -277,3 +277,5 @@ Audit Manager allows you to select prebuilt compliance and regulatory frameworks
 3. ISO 27001: This is a framework that focuses on information security management systems, which helps with managing and protecting sensitive information.
  
 The combination of these three types of audit framework form an extremely solid basis for the auditing needs of this banking system. 
+
+**Once these steps have all been completed, the system is fully implemented and functional.**
